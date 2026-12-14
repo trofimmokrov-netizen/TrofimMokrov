@@ -287,7 +287,7 @@ body+='<p class="library-empty" hidden>Попробуйте другие сло�
 for key,name in topics.items():
  if not by_topic[key]:
   continue
- keywords={'crm':'Bitrix24 CRM','telegram':'Телеграм Mini App'}.get(key,'')
+ keywords={'telegram':'Телеграм Mini App'}.get(key,'')
  body+=f'<section class="library-topic" id="topic-{key}" aria-labelledby="topic-{key}-title" data-library-keywords="{e(keywords)}"><h2 id="topic-{key}-title">{e(name)}</h2><ul class="library-list">'
  for article in by_topic[key]:
   body+=f'''<li data-library-result>
