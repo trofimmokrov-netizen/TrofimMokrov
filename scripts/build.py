@@ -322,19 +322,14 @@ for a in articles:
 for stale in (ROOT/'articles').glob('*.html'):
  if stale.relative_to(ROOT).as_posix() not in outputs: stale.unlink()
 # Contact
-p='contact.html';body=heading('Контакты','Обсудим вашу задачу','Напишите мне напрямую в Telegram — это основной способ связи.')
-body+=f'''
-<div class="contact-layout">
- <section class="request-form" aria-labelledby="telegram-contact-title">
-  <h2 id="telegram-contact-title">Личный Telegram</h2>
-  <p>Напишите мне напрямую. Расскажите, какая задача у вас есть — обсудим детали и дальнейшие шаги.</p>
-  <a class="button" href="{e(site['telegram'],quote=True)}" target="_blank" rel="noopener noreferrer">{TELEGRAM_ICON}Написать @TrofimMokrov ↗</a>
-  <p class="advance-note">{e(site['advance_terms'])}</p>
- </section>
- <section class="contact-methods" aria-labelledby="contact-methods-title">
-  <h2 id="contact-methods-title">Другие способы связи</h2>
-  <div class="contact-list">
-'''
+p='contact.html'
+body=heading('Контакты','Обсудим вашу задачу','Напишите мне напрямую в Telegram — это основной способ связи.')
+body += '<div class="contact-layout"><section class="request-form" aria-labelledby="telegram-contact-title">'
+body += '<h2 id="telegram-contact-title">Личный Telegram</h2>'
+body += '<p>Напишите мне напрямую. Расскажите, какая задача у вас есть — обсудим детали и дальнейшие шаги.</p>'
+body += f'<a class="button" href="{e(site["telegram"],quote=True)}" target="_blank" rel="noopener noreferrer">{TELEGRAM_ICON}Написать @TrofimMokrov ↗</a>'
+body += f'<p class="advance-note">{e(site["advance_terms"])}</p></section>'
+body += '<section class="contact-methods" aria-labelledby="contact-methods-title"><h2 id="contact-methods-title">Другие способы связи</h2><div class="contact-list">'
 telegram_handle='@'+urlsplit(site['telegram']).path.strip('/')
 for label,value,url,symbol in [
  ('Личный Telegram',telegram_handle,site['telegram'],TELEGRAM_ICON),
@@ -342,14 +337,8 @@ for label,value,url,symbol in [
  ('Электронная почта',site['email'],'mailto:'+site['email'],icon('M4 6h16v12H4zM4 7l8 6 8-6')),
  ('Телефон',site['phone_display'],'tel:'+site['phone'],icon('M7 4h3l1 4-2 2a14 14 0 0 0 5 5l2-2 4 1v3a3 3 0 0 1-3 3C10 20 4 14 4 7a3 3 0 0 1 3-3z')),
 ]:
- body+=f'''<a class="contact-row" href="{e(url,quote=True)}"><span class="contact-row-icon">{symbol}</span>
- <span class="contact-row-copy"><strong>{e(label)}</strong><small>{e(value)}</small></span><span class="contact-row-arrow" aria-hidden="true">↗</span></a>'''
-body+=f'''</div>
- <a class="telegram-qr-card" id="telegram" href="{e(site['telegram'],quote=True)}">
-  <span><strong>QR-код личного Telegram</strong><small>{e(telegram_handle)}</small></span>
-  <img src="{link(p,'assets/telegram-qr.svg')}" width="116" height="116" alt="" loading="lazy">
- </a>
- </section></div>'''
+ body += f'<a class="contact-row" href="{e(url,quote=True)}"><span class="contact-row-icon">{symbol}</span><span class="contact-row-copy"><strong>{e(label)}</strong><small>{e(value)}</small></span><span class="contact-row-arrow" aria-hidden="true">↗</span></a>'
+body += f'<a class="telegram-qr-card" id="telegram" href="{e(site["telegram"],quote=True)}"><span><strong>QR-код личного Telegram</strong><small>{e(telegram_handle)}</small></span><img src="{link(p,"assets/telegram-qr.svg")}" width="116" height="116" alt="" loading="lazy"></a></section></div>'
 payment_methods=(
  ('USDT','TRON (TRC-20)',site['usdt_tron_address'],'assets/usdt-tron-qr.svg','Tronscan','https://tronscan.org/address/{}/transactions'),
  ('Bitcoin','Сеть Bitcoin (BTC)',site['bitcoin_address'],'assets/bitcoin-qr.svg','Blockchair','https://blockchair.com/bitcoin/address/{}'),
