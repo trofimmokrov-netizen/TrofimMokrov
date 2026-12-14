@@ -747,3 +747,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline-offset:4px}
 }
 @keyframes digital-ambient {from{background-position:0% 0%}to{background-position:100% 100%}}
 @media(prefers-reduced-motion:reduce) {.hero::before{animation:none}.home-service{transition:none}}
+
+/* Hide any legacy Bitrix24 floating site-button/chat widget. */
+iframe[src*="bitrix24"],
+[id^="b24-widget"], [id*="b24-widget"],
+[class^="b24-widget"], [class*=" b24-widget"], [class*="b24-widget-"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
