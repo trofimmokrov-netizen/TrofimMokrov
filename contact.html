@@ -11,68 +11,7 @@
   </div>
   <nav id="main-nav" aria-label="Основная навигация"><a href="index.html">Главная</a><a href="about.html">Обо мне</a><a href="services.html">Услуги и цены</a><a href="portfolio.html">Портфолио</a><a href="articles.html">Статьи</a><a href="updates.html">Обновления</a><a href="contact.html" aria-current="page">Контакты</a><a href="https://t.me/TrofimAI_bot?start=app">Мини-приложение <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav>
  </header>
- <main id="main"><section class="page-heading"><div class="eyebrow">Контакты</div><h1>Обсудим вашу задачу</h1><p class="lead">Оставьте заявку на сайте или напишите мне напрямую.</p></section>
-<div class="contact-layout">
- <section class="request-form" id="request-form" aria-labelledby="request-form-title">
-  <h2 id="request-form-title">Оставить заявку</h2>
-  <p class="advance-note">После согласования задачи работа начинается с аванса 5 000 ₽. Аванс входит в стоимость заказа.</p>
-
-  <div class="request-form-content">
-  <div id="request-form-status" class="request-form-status" role="status"></div>
-  <p id="request-form-alternative" hidden><a class="text-link" href="#contact-methods-title">Другие способы связи <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a></p>
-  <script data-b24-form="inline/25/h8a51a" data-b24-form-telemetry-sign="v1:25:site.bd5cb31496b0978c850786c0526098386316cc31190a6437e3d5b2a90988bd56" data-skip-moving="true">
-  (() => {
-    const mount = document.querySelector('.request-form-content');
-    const status = document.getElementById('request-form-status');
-    const alternative = document.getElementById('request-form-alternative');
-    const showFailure = () => {
-      status.textContent = 'Форма не загрузилась. Вы можете связаться со мной через Telegram или почту.';
-      alternative.hidden = false;
-    };
-    function checkForm() {
-      const hasForm = Array.from(mount.querySelectorAll('form, iframe')).some(element => {
-        const {width, height} = element.getBoundingClientRect();
-        return width > 0 && height > 0 && getComputedStyle(element).visibility === 'visible';
-      });
-      if (!hasForm) return false;
-      window.clearTimeout(timer);
-      observer.disconnect();
-      status.textContent = '';
-      alternative.hidden = true;
-      return true;
-    }
-    status.textContent = 'Загружаем форму Битрикс24…';
-    const observer = new MutationObserver(checkForm);
-    const timer = window.setTimeout(() => { if (!checkForm()) showFailure(); }, 15000);
-    observer.observe(mount, {childList:true, subtree:true, attributes:true, attributeFilter:['class','style','hidden']});
-    const loader = document.createElement('script');
-    loader.async = true;
-    loader.src = 'https://cdn-ru.bitrix24.ru/b38606320/crm/form/loader_25.js?' + Math.floor(Date.now() / 180000);
-    loader.addEventListener('error', () => {
-      window.clearTimeout(timer);
-      observer.disconnect();
-      showFailure();
-    }, {once:true});
-    document.head.append(loader);
-  })();
-  </script>
-  <noscript><p>Для загрузки формы нужен JavaScript. Вы можете связаться со мной через Telegram или почту.</p></noscript>
-  </div>
- </section>
- <section class="contact-methods" aria-labelledby="contact-methods-title">
-  <h2 id="contact-methods-title">Другие способы связи</h2>
-  <div class="contact-list">
-<a class="contact-row" href="https://t.me/TrofimMokrov"><span class="contact-row-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.5l6.5 2.7L18 7l-6.5 8 6 5L21 3zM9.5 13.2l2 6 2.4-2.2"/></svg></span>
- <span class="contact-row-copy"><strong>Личный Telegram</strong><small>@TrofimMokrov</small></span><span class="contact-row-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="contact-row" href="https://t.me/TrofimAI_bot?start=site"><span class="contact-row-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v3M9 3h3M6 7h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM2 12h2m16 0h2M8 12h1m6 0h1m-7 3h6"/></svg></span>
- <span class="contact-row-copy"><strong>Telegram-бот</strong><small>@TrofimAI_bot</small></span><span class="contact-row-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="contact-row" href="https://www.instagram.com/trofimmokrov/"><span class="contact-row-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM17.5 6.5h.01"/></svg></span>
- <span class="contact-row-copy"><strong>Instagram</strong><small>@trofimmokrov</small></span><span class="contact-row-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="contact-row" href="mailto:trofimmokrov@gmail.com"><span class="contact-row-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></span>
- <span class="contact-row-copy"><strong>Электронная почта</strong><small>trofimmokrov@gmail.com</small></span><span class="contact-row-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="contact-row" href="tel:+79159982554"><span class="contact-row-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h3l1 4-2 2a14 14 0 0 0 5 5l2-2 4 1v3a3 3 0 0 1-3 3C10 20 4 14 4 7a3 3 0 0 1 3-3z"/></svg></span>
- <span class="contact-row-copy"><strong>Телефон</strong><small>+7 (915) 998-25-54</small></span><span class="contact-row-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></div>
- <a class="telegram-qr-card" id="telegram" href="https://t.me/TrofimMokrov">
-  <span><strong>QR-код личного Telegram</strong><small>@TrofimMokrov</small></span>
-  <img src="assets/telegram-qr.svg" width="116" height="116" alt="" loading="lazy">
- </a>
- </section></div><section class="payment-section" id="payment" aria-labelledby="payment-title"><h2 id="payment-title">Оплата</h2><p>После согласования задачи работа начинается с аванса 5 000 ₽. Аванс входит в стоимость заказа.</p><h3>Реквизиты для оплаты в криптовалюте</h3><div class="payment-grid">
+ <main id="main"><section class="page-heading"><div class="eyebrow">Контакты</div><h1>Обсудим вашу задачу</h1><p class="lead">Напишите мне напрямую в Telegram — это основной способ связи.</p></section><div class="contact-layout"><section class="request-form" id="request-form" aria-labelledby="telegram-contact-title"><h2 id="telegram-contact-title">Личный Telegram</h2><p>Напишите мне напрямую. Расскажите, какая задача у вас есть — обсудим детали и дальнейшие шаги.</p><a class="button" href="https://t.me/TrofimMokrov" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.5l6.5 2.7L18 7l-6.5 8 6 5L21 3zM9.5 13.2l2 6 2.4-2.2"/></svg>Написать @TrofimMokrov <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a><p class="advance-note">После согласования задачи работа начинается с аванса 5 000 ₽. Аванс входит в стоимость заказа.</p></section><section class="contact-methods" aria-labelledby="contact-methods-title"><h2 id="contact-methods-title">Другие способы связи</h2><div class="contact-list"><a class="contact-row" href="https://t.me/TrofimMokrov"><span class="contact-row-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3 3 10.5l6.5 2.7L18 7l-6.5 8 6 5L21 3zM9.5 13.2l2 6 2.4-2.2"/></svg></span><span class="contact-row-copy"><strong>Личный Telegram</strong><small>@TrofimMokrov</small></span><span class="contact-row-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="contact-row" href="https://www.instagram.com/trofimmokrov/"><span class="contact-row-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM17.5 6.5h.01"/></svg></span><span class="contact-row-copy"><strong>Instagram</strong><small>@trofimmokrov</small></span><span class="contact-row-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="contact-row" href="mailto:trofimmokrov@gmail.com"><span class="contact-row-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></span><span class="contact-row-copy"><strong>Электронная почта</strong><small>trofimmokrov@gmail.com</small></span><span class="contact-row-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="contact-row" href="tel:+79159982554"><span class="contact-row-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h3l1 4-2 2a14 14 0 0 0 5 5l2-2 4 1v3a3 3 0 0 1-3 3C10 20 4 14 4 7a3 3 0 0 1 3-3z"/></svg></span><span class="contact-row-copy"><strong>Телефон</strong><small>+7 (915) 998-25-54</small></span><span class="contact-row-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="telegram-qr-card" id="telegram" href="https://t.me/TrofimMokrov"><span><strong>QR-код личного Telegram</strong><small>@TrofimMokrov</small></span><img src="assets/telegram-qr.svg" width="116" height="116" alt="" loading="lazy"></a></section></div><section class="payment-section" id="payment" aria-labelledby="payment-title"><h2 id="payment-title">Оплата</h2><p>После согласования задачи работа начинается с аванса 5 000 ₽. Аванс входит в стоимость заказа.</p><h3>Реквизиты для оплаты в криптовалюте</h3><div class="payment-grid">
  <div class="payment-method">
   <div class="wallet-heading">
    <h3>USDT</h3>
@@ -107,13 +46,5 @@
   <div class="footer-links"><a href="https://t.me/TrofimAI_bot?start=site">Бот для заявок <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="contact.html">Контакты</a><a href="contact.html#payment">Оплата</a></div>
  </footer>
 </div>
-<script>
-(function (w, d, u) {
-  var s = d.createElement('script');
-  s.async = true;
-  s.src = u + '?' + (Date.now() / 60000 | 0);
-  var h = d.getElementsByTagName('script')[0];
-  h.parentNode.insertBefore(s, h);
-})(window, document, 'https://cdn-ru.bitrix24.ru/b38606320/crm/site_button/loader_3_gbqxj4.js');
-</script>
+
 </body></html>
