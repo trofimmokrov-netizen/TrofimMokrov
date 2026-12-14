@@ -341,9 +341,9 @@ for label,value,url,symbol in [
  ('Электронная почта',site['email'],'mailto:'+site['email'],icon('M4 6h16v12H4zM4 7l8 6 8-6')),
  ('Телефон',site['phone_display'],'tel:'+site['phone'],icon('M7 4h3l1 4-2 2a14 14 0 0 0 5 5l2-2 4 1v3a3 3 0 0 1-3 3C10 20 4 14 4 7a3 3 0 0 1 3-3z')),
 ]:
- body+=f\'''<a class="contact-row" href="{e(url,quote=True)}"><span class="contact-row-icon">{symbol}</span>
+ body+=f'''<a class="contact-row" href="{e(url,quote=True)}"><span class="contact-row-icon">{symbol}</span>
  <span class="contact-row-copy"><strong>{e(label)}</strong><small>{e(value)}</small></span><span class="contact-row-arrow" aria-hidden="true">↗</span></a>\'''
-body+=f\'''</div>
+body+=f'''</div>
  <a class="telegram-qr-card" id="telegram" href="{e(site['telegram'],quote=True)}">
   <span><strong>QR-код личного Telegram</strong><small>{e(telegram_handle)}</small></span>
   <img src="{link(p,'assets/telegram-qr.svg')}" width="116" height="116" alt="" loading="lazy">
