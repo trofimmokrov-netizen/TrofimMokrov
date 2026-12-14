@@ -116,15 +116,7 @@ def social_profile(key,label,symbol):
 def social_links():
  return '<nav class="social-links" aria-label="Социальные сети">'+''.join(social_profile(*profile) for profile in SOCIAL_PROFILES)+'</nav>'
 NAV=[('index.html','Главная'),('services.html','Услуги'),('project.html','Конструктор'),('portfolio.html','Портфолио'),('articles.html','Статьи'),('tools.html','Инструменты'),('ecosystem.html','Экосистема'),('contact.html','Контакты')]
-BITRIX_SITE_WIDGET='''<script>
-(function (w, d, u) {
-  var s = d.createElement('script');
-  s.async = true;
-  s.src = u + '?' + (Date.now() / 60000 | 0);
-  var h = d.getElementsByTagName('script')[0];
-  h.parentNode.insertBefore(s, h);
-})(window, document, 'https://cdn-ru.bitrix24.ru/b38606320/crm/site_button/loader_3_gbqxj4.js');
-</script>'''
+
 outputs=[]
 def href(current,target):
  if current=='404.html' and base:return base+'/'+target
@@ -148,7 +140,7 @@ def telegram_action(service_id=None,secondary=False):
  style=' secondary' if secondary else ''
  return f'<a class="button telegram-action{style}" href="{bot_link(service_id)}">{TELEGRAM_ICON}Обсудить в Telegram</a>'
 def form_action(current):
- return f'<a class="button form-action" href="{link(current,"contact.html")}#request-form">Оставить заявку ↗</a>'
+ return f'<a class="button form-action" href="{e(site["telegram"],quote=True)}" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a>'
 def eyebrow(text):return f'<div class="eyebrow">{e(text)}</div>'
 def contact(current,service_id=None):return f'''<section class="contact-banner" data-reveal><div class="contact-banner-copy"><h2>Обсудим вашу задачу</h2><p>Расскажите, какой результат нужен. Я помогу определить объём работ, стоимость и сроки.</p></div><div class="actions">{form_action(current)}{telegram_action(service_id,secondary=True)}</div></section>'''
 def bot_project_anchor(project):return 'bot-'+project['handle'].lower()
@@ -215,8 +207,8 @@ def render(path,title,description,body,active=None,article=None):
  extra_scripts=''.join(f'<script src="{versioned_link(path,file)}" defer></script>' for file in scripts)
  robots='<meta name="robots" content="noindex,follow">' if path=='404.html' else ''
  activity_page='article' if article else ('request' if path=='contact.html' else '')
- # The tools and project draft stay local. The contact page retains the official embed.
- widget='' if path in ('tools.html','project.html') else BITRIX_SITE_WIDGET
+ # Do not load any Bitrix24 widget on the public site.
+ widget=''
  for symbol,svg in ICONS.items():
   body=body.replace(symbol,svg)
   nav=nav.replace(symbol,svg)
@@ -505,56 +497,14 @@ for a in articles:
   body+=f'</ul><a class="text-link" href="{library_link}#cluster-{cluster}">Все статьи по теме ↗</a></nav>'
  render(p,a['title'],a['description'],body,active='articles.html',article=a)
 # Contact
-p='contact.html';body=heading('Контакты','Обсудим вашу задачу','Оставьте заявку на сайте или напишите мне напрямую.')
+p='contact.html';body=heading('Контакты','Обсудим вашу задачу','Напишите мне напрямую в Telegram — это основной способ связи.')
 body+=f'''
 <div class="contact-layout">
  <section class="request-form" id="request-form" aria-labelledby="request-form-title">
-  <h2 id="request-form-title">Оставить заявку</h2>
+  <h2 id="request-form-title">Написать в Telegram</h2>
   <p class="advance-note">{e(site['advance_terms'])}</p>
-  {request_estimate(services)}
-'''
-body+='''
-  <div class="request-form-content">
-  <div id="request-form-status" class="request-form-status" role="status"></div>
-  <p id="request-form-alternative" hidden><a class="text-link" href="#contact-methods-title">Другие способы связи ↗</a></p>
-  <script data-b24-form="inline/25/h8a51a" data-b24-form-telemetry-sign="v1:25:site.bd5cb31496b0978c850786c0526098386316cc31190a6437e3d5b2a90988bd56" data-skip-moving="true">
-  (() => {
-    const mount = document.querySelector('.request-form-content');
-    const status = document.getElementById('request-form-status');
-    const alternative = document.getElementById('request-form-alternative');
-    const showFailure = () => {
-      status.textContent = 'Форма не загрузилась. Вы можете связаться со мной через Telegram или почту.';
-      alternative.hidden = false;
-    };
-    function checkForm() {
-      const hasForm = Array.from(mount.querySelectorAll('form, iframe')).some(element => {
-        const {width, height} = element.getBoundingClientRect();
-        return width > 0 && height > 0 && getComputedStyle(element).visibility === 'visible';
-      });
-      if (!hasForm) return false;
-      window.clearTimeout(timer);
-      observer.disconnect();
-      status.textContent = '';
-      alternative.hidden = true;
-      return true;
-    }
-    status.textContent = 'Загружаем форму Битрикс24…';
-    const observer = new MutationObserver(checkForm);
-    const timer = window.setTimeout(() => { if (!checkForm()) showFailure(); }, 15000);
-    observer.observe(mount, {childList:true, subtree:true, attributes:true, attributeFilter:['class','style','hidden']});
-    const loader = document.createElement('script');
-    loader.async = true;
-    loader.src = 'https://cdn-ru.bitrix24.ru/b38606320/crm/form/loader_25.js?' + Math.floor(Date.now() / 180000);
-    loader.addEventListener('error', () => {
-      window.clearTimeout(timer);
-      observer.disconnect();
-      showFailure();
-    }, {once:true});
-    document.head.append(loader);
-  })();
-  </script>
-  <noscript><p>Для загрузки формы нужен JavaScript. Вы можете связаться со мной через Telegram или почту.</p></noscript>
-  </div>
+  <p>Опишите задачу в личном Telegram — обсудим детали и дальнейшие шаги.</p>
+  <a class="button" href="{e(site['telegram'],quote=True)}" target="_blank" rel="noopener noreferrer">{TELEGRAM_ICON}Написать @TrofimMokrov ↗</a>
  </section>
  <section class="contact-methods" aria-labelledby="contact-methods-title">
   <h2 id="contact-methods-title">Другие способы связи</h2>
