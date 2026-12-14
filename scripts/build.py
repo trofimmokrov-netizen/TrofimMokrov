@@ -17,7 +17,6 @@ articles=[json.loads(p.read_text()) for p in sorted((ROOT/'content/articles').gl
 topics={
  'websites':'Сайты и интерфейсы',
  'telegram':'Telegram и мини-приложения',
- 'crm':'Битрикс24 и заявки',
  'content':'AI и контент',
  'automation':'Автоматизация и надёжность',
  'practice':'Цифровая практика',
@@ -67,15 +66,6 @@ def social_profile(key,label,symbol):
 def social_links():
  return '<nav class="social-links" aria-label="Социальные сети">'+''.join(social_profile(*profile) for profile in SOCIAL_PROFILES)+'</nav>'
 NAV=[('index.html','Главная'),('about.html','Обо мне'),('services.html','Услуги и цены'),('portfolio.html','Портфолио'),('articles.html','Статьи'),('updates.html','Обновления'),('contact.html','Контакты')]
-BITRIX_SITE_WIDGET='''<script>
-(function (w, d, u) {
-  var s = d.createElement('script');
-  s.async = true;
-  s.src = u + '?' + (Date.now() / 60000 | 0);
-  var h = d.getElementsByTagName('script')[0];
-  h.parentNode.insertBefore(s, h);
-})(window, document, 'https://cdn-ru.bitrix24.ru/b38606320/crm/site_button/loader_3_gbqxj4.js');
-</script>'''
 outputs=[]
 def href(current,target):
  if current=='404.html' and base:return base+'/'+target
@@ -92,11 +82,11 @@ def bot_link(service_id=None):
  return e(bot_url+'?start='+payload,quote=True)
 def telegram_action(service_id=None,secondary=False):
  style=' secondary' if secondary else ''
- return f'<a class="button telegram-action{style}" href="{bot_link(service_id)}">{TELEGRAM_ICON}Обсудить в Telegram</a>'
+ return f'<a class="button telegram-action{style}" href="{e(site["telegram"],quote=True)}" target="_blank" rel="noopener noreferrer">{TELEGRAM_ICON}Написать в Telegram</a>'
 def form_action(current):
- return f'<a class="button form-action" href="{link(current,"contact.html")}#request-form">Оставить заявку ↗</a>'
+ return f'<a class="button form-action" href="{e(site["telegram"],quote=True)}" target="_blank" rel="noopener noreferrer">{TELEGRAM_ICON}Написать в Telegram ↗</a>'
 def eyebrow(text):return f'<div class="eyebrow">{e(text)}</div>'
-def contact(current,service_id=None):return f'''<section class="contact-banner" data-reveal><div class="contact-banner-copy"><h2>Обсудим вашу задачу</h2><p>Расскажите, какой результат нужен. Я помогу определить объём работ, стоимость и сроки.</p></div><div class="actions">{form_action(current)}{telegram_action(service_id,secondary=True)}</div></section>'''
+def contact(current,service_id=None):return f'''<section class="contact-banner" data-reveal><div class="contact-banner-copy"><h2>Обсудим вашу задачу</h2><p>Напишите мне напрямую в Telegram. Обсудим задачу, объём работ, стоимость и сроки.</p></div><div class="actions">{form_action(current)}</div></section>'''
 def bot_project_anchor(project):return 'bot-'+project['handle'].lower()
 def steps():return f'''<div><article class="step"><span>01</span><div><h3>Разбираемся в задаче</h3><p>Что сейчас не работает, кто пользуется инструментами и какой результат нужен.</p></div></article><article class="step"><span>02</span><div><h3>Согласуем состав и стоимость</h3><p>Фиксируем объём, сроки, порядок правок и условия дальнейшей поддержки. {e(site['advance_terms'])}</p></div></article><article class="step"><span>03</span><div><h3>Создаём и проверяем</h3><p>Проверяем результат на согласованных примерах и разбираемся, как им пользоваться.</p></div></article></div>'''
 def pilot_section(current):
@@ -141,7 +131,7 @@ def render(path,title,description,body,active=None,article=False):
   <div class="footer-links"><a href="{bot_link()}">Бот для заявок ↗</a><a href="{link(path,'contact.html')}">Контакты</a><a href="{link(path,'contact.html')}#payment">Оплата</a></div>
  </footer>
 </div>
-{BITRIX_SITE_WIDGET}
+
 </body></html>'''
  for symbol,svg in ICONS.items():content=content.replace(symbol,svg)
  target=ROOT/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(content+'\n');outputs.append(path)
@@ -166,7 +156,7 @@ def home_service(service,featured=False):
   <span class="tile-arrow" aria-hidden="true">↗</span>
  </span>
 </a>'''
-priority_services=''.join(home_service(services_by_id[key]) for key in ('telegram-bots','business-system'))
+priority_services=''.join(home_service(services_by_id[key]) for key in ('telegram-bots',))
 other_services=''.join(home_service(services_by_id[key]) for key in ('automation','ai-agents','social-actions'))
 featured_project=next(project for project in projects if project['slug']=='ksusha-epoxy')
 telegram_project_links=''.join(
@@ -178,7 +168,7 @@ body=f'''
  <div class="hero-copy">
   {eyebrow('Сайты · Telegram · Автоматизация')}
   <h1 id="home-title">{e(site['name'])}</h1>
-  <p class="lead">Разрабатываю сайты и Telegram-ботов, подключаю Битрикс24 и автоматизирую рутинные задачи бизнеса.</p>
+  <p class="lead">Разрабатываю сайты и Telegram-ботов, настраиваю AI-инструменты и автоматизирую рутинные задачи бизнеса.</p>
   <div class="actions hero-actions">
    {form_action(p)}
    {telegram_action(secondary=True)}
@@ -219,13 +209,13 @@ body=f'''
 <section class="home-library" aria-labelledby="home-library-title" data-reveal>
  <div>
   <h2 id="home-library-title">Практическая библиотека</h2>
-  <p>{article_count(len(articles))} о сайтах, Telegram, Битрикс24, AI и автоматизации.</p>
+  <p>{article_count(len(articles))} о сайтах, Telegram, AI и автоматизации.</p>
  </div>
  <a class="button secondary" href="articles.html">В библиотеку ↗</a>
 </section>
 '''
 body+=faq_section(faqs[:2]+[faqs[-3],faqs[-1]])+contact(p)
-render(p,'Сайты, Telegram и автоматизация','Трофим Мокров: создание сайтов и Telegram-ботов, настройка Битрикс24 и AI-инструментов для бизнеса.',body)
+render(p,'Сайты, Telegram и автоматизация','Трофим Мокров: создание сайтов и Telegram-ботов, настройка AI-инструментов и автоматизация задач бизнеса.',body)
 # About
 p='about.html'
 body=heading('Обо мне','Технологии — под задачу.<br>Работа — с человеком.','Я Трофим Мокров. Работаю на стыке IT, искусственного интеллекта и практических задач. Помогаю бизнесу и частным клиентам подобрать и настроить цифровые инструменты.')
@@ -274,7 +264,7 @@ for item in projects:
 body+=contact(p);render(p,'Портфолио','Проекты Трофима Мокрова: сайт Ксении ZEMLYANOVVA EPOXY, цифровое оформление «Древесного замысла» и собственный сайт с помощью AI.',body)
 # Articles
 p='articles.html'
-library_description=f'{article_count(len(articles))} о сайтах, Telegram Mini Apps, Битрикс24, AI, автоматизации и ведении цифровых проектов.'
+library_description=f'{article_count(len(articles))} о сайтах, Telegram Mini Apps, AI, автоматизации и ведении цифровых проектов.'
 body=f'''
 <section class="page-heading library-heading">
  <h1>Практическая библиотека</h1>
@@ -328,56 +318,17 @@ for a in articles:
    body+=f'<li><a class="library-row" href="{link(p,article_path(item))}"><span>{e(item["title"])}</span><span class="library-arrow" aria-hidden="true">↗</span></a></li>'
   body+=f'</ul><a class="text-link" href="{library_link}#topic-{key}">Все статьи по теме ↗</a></nav>'
  render(p,a['title'],a['description'],body,active='articles.html',article=True)
+for stale in (ROOT/'articles').glob('*.html'):
+ if stale.relative_to(ROOT).as_posix() not in outputs: stale.unlink()
 # Contact
-p='contact.html';body=heading('Контакты','Обсудим вашу задачу','Оставьте заявку на сайте или напишите мне напрямую.')
+p='contact.html';body=heading('Контакты','Обсудим вашу задачу','Напишите мне напрямую в Telegram — это основной способ связи.')
 body+=f'''
 <div class="contact-layout">
- <section class="request-form" id="request-form" aria-labelledby="request-form-title">
-  <h2 id="request-form-title">Оставить заявку</h2>
+ <section class="request-form" aria-labelledby="telegram-contact-title">
+  <h2 id="telegram-contact-title">Личный Telegram</h2>
+  <p>Напишите мне напрямую. Расскажите, какая задача у вас есть — обсудим детали и дальнейшие шаги.</p>
+  <a class="button" href="{e(site['telegram'],quote=True)}" target="_blank" rel="noopener noreferrer">{TELEGRAM_ICON}Написать @TrofimMokrov ↗</a>
   <p class="advance-note">{e(site['advance_terms'])}</p>
-'''
-body+='''
-  <div class="request-form-content">
-  <div id="request-form-status" class="request-form-status" role="status"></div>
-  <p id="request-form-alternative" hidden><a class="text-link" href="#contact-methods-title">Другие способы связи ↗</a></p>
-  <script data-b24-form="inline/25/h8a51a" data-b24-form-telemetry-sign="v1:25:site.bd5cb31496b0978c850786c0526098386316cc31190a6437e3d5b2a90988bd56" data-skip-moving="true">
-  (() => {
-    const mount = document.querySelector('.request-form-content');
-    const status = document.getElementById('request-form-status');
-    const alternative = document.getElementById('request-form-alternative');
-    const showFailure = () => {
-      status.textContent = 'Форма не загрузилась. Вы можете связаться со мной через Telegram или почту.';
-      alternative.hidden = false;
-    };
-    function checkForm() {
-      const hasForm = Array.from(mount.querySelectorAll('form, iframe')).some(element => {
-        const {width, height} = element.getBoundingClientRect();
-        return width > 0 && height > 0 && getComputedStyle(element).visibility === 'visible';
-      });
-      if (!hasForm) return false;
-      window.clearTimeout(timer);
-      observer.disconnect();
-      status.textContent = '';
-      alternative.hidden = true;
-      return true;
-    }
-    status.textContent = 'Загружаем форму Битрикс24…';
-    const observer = new MutationObserver(checkForm);
-    const timer = window.setTimeout(() => { if (!checkForm()) showFailure(); }, 15000);
-    observer.observe(mount, {childList:true, subtree:true, attributes:true, attributeFilter:['class','style','hidden']});
-    const loader = document.createElement('script');
-    loader.async = true;
-    loader.src = 'https://cdn-ru.bitrix24.ru/b38606320/crm/form/loader_25.js?' + Math.floor(Date.now() / 180000);
-    loader.addEventListener('error', () => {
-      window.clearTimeout(timer);
-      observer.disconnect();
-      showFailure();
-    }, {once:true});
-    document.head.append(loader);
-  })();
-  </script>
-  <noscript><p>Для загрузки формы нужен JavaScript. Вы можете связаться со мной через Telegram или почту.</p></noscript>
-  </div>
  </section>
  <section class="contact-methods" aria-labelledby="contact-methods-title">
   <h2 id="contact-methods-title">Другие способы связи</h2>
@@ -386,19 +337,18 @@ body+='''
 telegram_handle='@'+urlsplit(site['telegram']).path.strip('/')
 for label,value,url,symbol in [
  ('Личный Telegram',telegram_handle,site['telegram'],TELEGRAM_ICON),
- ('Telegram-бот','@'+bot_address.path.lstrip('/'),bot_link(),icon('M12 3v3M9 3h3M6 7h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM2 12h2m16 0h2M8 12h1m6 0h1m-7 3h6')),
  ('Instagram','@'+urlsplit(site['instagram']).path.strip('/'),site['instagram'],INSTAGRAM_ICON),
  ('Электронная почта',site['email'],'mailto:'+site['email'],icon('M4 6h16v12H4zM4 7l8 6 8-6')),
  ('Телефон',site['phone_display'],'tel:'+site['phone'],icon('M7 4h3l1 4-2 2a14 14 0 0 0 5 5l2-2 4 1v3a3 3 0 0 1-3 3C10 20 4 14 4 7a3 3 0 0 1 3-3z')),
 ]:
- body+=f'''<a class="contact-row" href="{e(url,quote=True)}"><span class="contact-row-icon">{symbol}</span>
- <span class="contact-row-copy"><strong>{e(label)}</strong><small>{e(value)}</small></span><span class="contact-row-arrow" aria-hidden="true">↗</span></a>'''
-body+=f'''</div>
+ body+=f\'''<a class="contact-row" href="{e(url,quote=True)}"><span class="contact-row-icon">{symbol}</span>
+ <span class="contact-row-copy"><strong>{e(label)}</strong><small>{e(value)}</small></span><span class="contact-row-arrow" aria-hidden="true">↗</span></a>\'''
+body+=f\'''</div>
  <a class="telegram-qr-card" id="telegram" href="{e(site['telegram'],quote=True)}">
   <span><strong>QR-код личного Telegram</strong><small>{e(telegram_handle)}</small></span>
   <img src="{link(p,'assets/telegram-qr.svg')}" width="116" height="116" alt="" loading="lazy">
  </a>
- </section></div>'''
+ </section></div>\'''
 payment_methods=(
  ('USDT','TRON (TRC-20)',site['usdt_tron_address'],'assets/usdt-tron-qr.svg','Tronscan','https://tronscan.org/address/{}/transactions'),
  ('Bitcoin','Сеть Bitcoin (BTC)',site['bitcoin_address'],'assets/bitcoin-qr.svg','Blockchair','https://blockchair.com/bitcoin/address/{}'),
