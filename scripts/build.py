@@ -1,4 +1,3 @@
-# Telegram-first contact flow; no CRM integration.
 #!/usr/bin/env python3
 """Generate portable static HTML with Python's standard library."""
 import json
@@ -324,7 +323,7 @@ for stale in (ROOT/'articles').glob('*.html'):
 # Contact
 p='contact.html'
 body=heading('Контакты','Обсудим вашу задачу','Напишите мне напрямую в Telegram — это основной способ связи.')
-body += '<div class="contact-layout"><section class="request-form" aria-labelledby="telegram-contact-title">'
+body += '<div class="contact-layout"><section class="request-form" id="request-form" aria-labelledby="telegram-contact-title">'
 body += '<h2 id="telegram-contact-title">Личный Telegram</h2>'
 body += '<p>Напишите мне напрямую. Расскажите, какая задача у вас есть — обсудим детали и дальнейшие шаги.</p>'
 body += f'<a class="button" href="{e(site["telegram"],quote=True)}" target="_blank" rel="noopener noreferrer">{TELEGRAM_ICON}Написать @TrofimMokrov ↗</a>'
